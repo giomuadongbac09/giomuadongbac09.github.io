@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>TPMT — Kho Game Android</title>
+<meta name="description" content="TPMT - Kho game Android, tải nhanh, get key miễn phí, nhận acc Liên Quân.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-size='26' font-family='Arial' font-weight='bold' fill='%23fff' text-anchor='middle'%3ETP%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#ffffff; --surface:#f6f7f9; --surface2:#eef1f5; --line:#e6e9ef;
+  --text:#0f172a; --muted:#6b7280; --muted2:#94a0b0;
+  --red:#e11d2e; --red-d:#c01526; --green:#16a34a; --green-d:#12803c;
+  --blue:#2563eb;
+  --r:14px; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);
+  --nav-h:64px;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:14px;color:var(--text)}
+::selection{background:#dbeafe}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 16px}
+.mono{font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:11px;height:62px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--text);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.5px;overflow:hidden;flex:0 0 auto}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-name{font-weight:900;font-size:16px;letter-spacing:1.2px;text-transform:uppercase}
+.brand-tag{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.tg-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;background:#eef4ff;color:#1d4ed8;font-size:12.5px;font-weight:700}
+.tg-btn svg{width:15px;height:15px}
+
+/* ---------- hero ---------- */
+.hero{margin:16px 0 6px}
+.hero-card{background:linear-gradient(135deg,#f8fafc,#eef2f7 60%,#e9eef6);border:1px solid var(--line);border-radius:18px;padding:18px 16px;position:relative;overflow:hidden}
+.hero-card:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#dbeafe,transparent 70%)}
+.hero h1{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.3px;line-height:1.25}
+.hero p{margin:0;color:var(--muted);font-size:13px;max-width:520px}
+.hero-pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#334155}
+
+/* ---------- sections ---------- */
+.sec{margin-top:22px}
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec-hd h2{margin:0;font-size:16px;font-weight:900;letter-spacing:-.2px}
+.sec-hd .cnt{font-size:11px;font-weight:800;color:#64748b;background:var(--surface2);border-radius:999px;padding:2px 8px}
+.sec-hd .more{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--blue)}
+.sec-sub{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
+
+/* ---------- game list ---------- */
+.list{display:grid;gap:9px}
+.row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:9px;transition:.16s;box-shadow:0 1px 1px rgba(15,23,42,.03)}
+.row:hover{border-color:#cfd8e3;box-shadow:var(--shadow);transform:translateY(-1px)}
+.row-thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:var(--surface);flex:0 0 auto}
+.row-thumb.ph{display:grid;place-items:center;font-weight:900;color:#94a3b8;font-size:18px}
+.row-main{min-width:0;flex:1}
+.row-name{font-weight:800;font-size:14px;line-height:1.25;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-meta{font-size:11.5px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dot{width:3px;height:3px;border-radius:50%;background:#cbd5e1}
+.row-acts{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 11px;flex:0 0 auto;border-radius:10px;font-weight:800;font-size:12.5px;letter-spacing:.2px;transition:.15s;white-space:nowrap}
+.btn svg{width:14px;height:14px;flex:0 0 auto}
+.btn:active{transform:scale(.97)}
+.btn-dl{background:var(--green);color:#fff}
+.btn-dl:hover{background:var(--green-d)}
+.btn-key{background:var(--red);color:#fff}
+.btn-key:hover{background:var(--red-d)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:#334155}
+.btn-ghost:hover{background:var(--surface)}
+.btn-lg{height:46px;font-size:14px;border-radius:12px;width:100%}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+/* ---------- notice ---------- */
+.notice{margin:12px 0;border:1px solid #fecdd3;background:#fff1f2;border-radius:14px;padding:12px 13px}
+.notice h3{margin:0 0 6px;font-size:13px;font-weight:900;color:#9f1239;letter-spacing:.3px;display:flex;gap:6px;align-items:center}
+.notice h3 svg{width:15px;height:15px}
+.notice ul{margin:0;padding-left:17px}
+.notice li{font-size:12.5px;color:#9f1239;line-height:1.55;margin:3px 0}
+
+/* ---------- breadcrumb / detail ---------- */
+.crumbs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted);padding:14px 0 2px}
+.crumbs a{color:#475569;font-weight:600}
+.crumbs a:hover{color:var(--blue)}
+.crumbs span.sep{color:#cbd5e1}
+.back{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#475569;margin:8px 0 0}
+.back svg{width:14px;height:14px}
+.banner{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#0f172a,#334155);aspect-ratio:16/9}
+.banner img{width:100%;height:100%;object-fit:cover}
+.detail-hd{display:flex;gap:13px;align-items:flex-start;margin-top:14px}
+.detail-hd img{width:74px;height:74px;border-radius:16px;border:1px solid var(--line);object-fit:cover;background:var(--surface)}
+.detail-hd .ph{width:74px;height:74px;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-weight:900;color:#94a3b8;font-size:24px}
+.detail-title{font-size:20px;font-weight:900;line-height:1.2;margin:0 0 6px;letter-spacing:-.3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--surface2);color:#475569}
+.chip.ok{background:#dcfce7;color:#15803d}
+.chip.brand{background:#eef2ff;color:#3730a3}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.info-card{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fff}
+.info-card .k{font-size:10.5px;font-weight:900;letter-spacing:.6px;color:var(--muted2);text-transform:uppercase;margin-bottom:3px}
+.info-card .v{font-size:13.5px;font-weight:800;color:#0f172a}
+.actions{display:grid;gap:9px;margin:14px 0 6px}
+.acts-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:13.5px;font-weight:900;letter-spacing:.2px;display:flex;align-items:center;gap:7px}
+.card h3 svg{width:15px;height:15px;color:#64748b}
+.card ul{margin:0;padding-left:18px}
+.card li{font-size:13px;color:#334155;line-height:1.6;margin:5px 0}
+.card p{margin:0;color:#334155;font-size:13px;line-height:1.6}
+.dl-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.dl-item:first-of-type{border-top:0}
+.dl-item .lb{flex:1;min-width:0}
+.dl-item .lb b{display:block;font-size:13px;font-weight:800}
+.dl-item .lb small{color:var(--muted);font-size:11.5px}
+
+/* ---------- acc page ---------- */
+.acc-hero{border:1px solid var(--line);border-radius:18px;padding:18px 16px;background:linear-gradient(135deg,#f0fdf4,#ecfdf5 40%,#f8fafc);margin-top:14px}
+.acc-hero h1{font-size:19px;font-weight:900;margin:0 0 6px;letter-spacing:-.3px}
+.acc-hero p{color:#475569;font-size:13px;margin:0 0 12px;line-height:1.6}
+.acc-list{display:grid;gap:8px}
+.acc-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;background:#fff}
+.acc-item .u{font-weight:800;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.acc-item .p{font-size:12.5px;color:#475569;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.acc-item .st{font-size:11px;font-weight:800;color:#15803d;background:#dcfce7;padding:3px 8px;border-radius:999px;margin-left:auto}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:70;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.12);display:flex;padding:6px;gap:2px;width:calc(100% - 24px);max-width:520px}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:13px;font-size:10px;font-weight:800;color:#64748b;letter-spacing:.1px;min-width:0}
+.nav a svg{width:19px;height:19px}
+.nav a.on{color:var(--text);background:var(--surface2)}
+.nav a.on svg{color:var(--red)}
+body{padding-bottom:calc(var(--nav-h) + 20px)}
+
+/* ---------- footer ---------- */
+.ft{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;line-height:1.7}
+.ft b{color:#334155}
+
+/* ---------- modal ---------- */
+.ovl{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:200;display:flex;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:640px){.ovl{align-items:center;padding:20px}}
+.mdl{background:#fff;width:100%;max-width:460px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease}
+@media(min-width:640px){.mdl{border-radius:20px}}
+@keyframes up{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}
+.mdl h3{margin:0 0 8px;font-size:16px;font-weight:900;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.mdl h3 svg{width:18px;height:18px;flex:0 0 auto;color:#0f172a}
+.mdl .key-box svg{color:#64748b}
+.mdl p{margin:0 0 12px;font-size:13px;color:#475569;line-height:1.65}
+.mdl .grab{width:38px;height:4px;border-radius:99px;background:#e2e8f0;margin:-6px auto 12px}
+.mdl-x{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--surface2);display:grid;place-items:center}
+.mdl-x svg{width:15px;height:15px}
+.mdl{position:relative}
+.key-box{border:1px dashed #cbd5e1;border-radius:12px;background:var(--surface);padding:13px;text-align:center;margin:6px 0 12px}
+.key-box .k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:800;letter-spacing:1px;word-break:break-all;color:#0f172a}
+.key-box small{display:block;color:var(--muted);font-size:11.5px;margin-top:6px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#334155;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin:4px 0 12px}
+.chk input{margin:2px 0 0;width:17px;height:17px;accent-color:var(--green)}
+.note-sm{font-size:11.5px;color:var(--muted);line-height:1.6}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:300;background:#0f172a;color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;box-shadow:0 8px 24px rgba(15,23,42,.25);animation:up .2s ease}
+
+/* ---------- search ---------- */
+.search{position:relative;margin:12px 0}
+.search input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 12px 0 36px;font-size:14px;outline:none}
+.search input:focus{background:#fff;border-color:#c7d2fe;box-shadow:0 0 0 3px #eef2ff}
+.search svg{position:absolute;left:12px;top:12px;width:17px;height:17px;color:#94a3b8}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:34px 10px;border:1px dashed var(--line);border-radius:14px}
+
+/* ================= ADMIN ================= */
+.adm{background:#f7f8fa;min-height:100vh;padding-bottom:40px}
+.adm-hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.adm-hd-in{display:flex;align-items:center;gap:10px;height:56px;max-width:1180px;margin:0 auto;padding:0 14px}
+.adm-hd .t{font-weight:900;font-size:14.5px;letter-spacing:.3px}
+.adm-hd .t small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:0}
+.adm-hd .sp{margin-left:auto;display:flex;gap:7px;align-items:center}
+.adm-body{max-width:1180px;margin:0 auto;padding:14px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.adm-body{grid-template-columns:214px 1fr;align-items:start}}
+.side{background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px;display:flex;gap:4px;overflow:auto}
+@media(min-width:900px){.side{flex-direction:column;position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}}
+.side button{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap;text-align:left;flex:0 0 auto}
+.side button:hover{background:var(--surface)}
+.side button.on{background:#0f172a;color:#fff}
+.side button svg{width:15px;height:15px;flex:0 0 auto}
+.pane{display:grid;gap:12px;min-width:0}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.pcard > h3{margin:0 0 4px;font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pcard h3 svg{width:16px;height:16px;flex:0 0 auto;color:#64748b}
+.pcard .thumbsm svg,.pcard .aitem-hd img{flex:0 0 auto}
+.login-card svg{width:20px;height:20px}
+.aitem-hd .thumbsm{display:grid;place-items:center}
+.aitem-hd .thumbsm svg{width:18px;height:18px}
+.pcard > .desc{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.55}
+.f{display:grid;gap:5px;margin-bottom:11px}
+.f > label{font-size:11.5px;font-weight:800;color:#475569;letter-spacing:.2px}
+.f > .hint{font-size:11px;color:var(--muted2)}
+.f input[type=text],.f input[type=number],.f input[type=password],.f input[type=email],.f input[type=url],.f textarea,.f select{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;outline:none;font-size:13.5px}
+.f textarea{min-height:78px;resize:vertical;line-height:1.55}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #eff6ff}
+.f2{display:grid;gap:11px;grid-template-columns:1fr}
+@media(min-width:620px){.f2{grid-template-columns:1fr 1fr}}
+.f3{display:grid;gap:11px;grid-template-columns:1fr}
+@media(min-width:620px){.f3{grid-template-columns:1fr 1fr 1fr}}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-sm{height:32px;padding:0 11px;border-radius:9px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);color:#334155}
+.btn-sm:hover{background:var(--surface2)}
+.btn-sm svg{width:13px;height:13px}
+.btn-pri{background:#0f172a;color:#fff;border-color:#0f172a}
+.btn-pri:hover{background:#1e293b}
+.btn-grn{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-grn:hover{background:var(--green-d)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-red:hover{background:var(--red-d)}
+.tag{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--surface2);color:#475569}
+.tag.g{background:#dcfce7;color:#15803d}
+.tag.r{background:#ffe4e6;color:#be123c}
+.tag.b{background:#dbeafe;color:#1d4ed8}
+.aitem{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px;background:#fff}
+.aitem-hd{display:flex;align-items:center;gap:9px;min-width:0}
+.aitem-hd img{width:38px;height:38px;border-radius:9px;object-fit:cover;border:1px solid var(--line);background:var(--surface)}
+.aitem-hd .nm{flex:1;min-width:0}
+.aitem-hd .nm b{display:block;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aitem-hd .nm small{font-size:11px;color:var(--muted)}
+.aitem-bd{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.thumbsm{width:52px;height:52px;border-radius:11px;object-fit:cover;border:1px solid var(--line);background:var(--surface)}
+.mini{font-size:11px;color:var(--muted2)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:linear-gradient(135deg,#fff,#f8fafc)}
+.stat b{display:block;font-size:20px;font-weight:900;line-height:1.1}
+.stat small{font-size:11px;color:var(--muted);font-weight:700}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#f8fafc,#eef2f7)}
+.login-card{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(15,23,42,.08)}
+.login-card h1{margin:0 0 4px;font-size:19px;font-weight:900;letter-spacing:-.2px}
+.login-card p{margin:0 0 16px;font-size:12.5px;color:var(--muted)}
+.alert{border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin-bottom:11px}
+.alert.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.alert.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857}
+.alert.err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
+.alert.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2px 6px;word-break:break-all}
+.nowrap{white-space:nowrap}
+.list-flat{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list-flat .it{display:flex;gap:10px;align-items:center;padding:9px 11px;border-top:1px solid var(--line);font-size:12.5px}
+.list-flat .it:first-child{border-top:0}
+.list-flat .it b{font-weight:800}
+@media(max-width:380px){.row-acts .btn-dl{padding:0 7px;font-size:11.5px;height:32px}.row-acts .btn-key{width:32px;height:32px}.row{gap:9px;padding:8px}.row-name{font-size:13.5px}}
+@media(max-width:420px){.row-acts .btn-key span{display:none}.row-acts .btn-key{width:36px;padding:0}.row-acts .btn-dl{padding:0 9px}.row-acts{gap:5px}.row-thumb{width:48px;height:48px}}
+@media(max-width:340px){
+  .row-acts .btn-dl span{display:none}
+  .row-acts .btn-dl{width:32px;height:32px;padding:0}
+  .row-acts .btn-key{width:32px;height:32px}
+  .row-thumb{width:44px;height:44px;border-radius:10px}
+  .brand-tag{display:none}
+  .row{gap:8px;padding:8px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+const THUMBS = {"8bp": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiODJmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjJmNjYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+OEI8L3RleHQ+Cjwvc3ZnPg==", "acc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMzYwIiB3aWR0aD0iNjQwIiBoZWlnaHQ9IjM2MCIgcm9sZT0iaW1nIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjBmZGY0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2RjZmNlNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGgiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxMDIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFkMmE0NCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0MCIgaGVpZ2h0PSIzNjAiIGZpbGw9InVybCgjYmcpIi8+CiAgPGcgb3BhY2l0eT0iMC4zNSIgc3Ryb2tlPSIjMTZhMzRhIiBzdHJva2Utd2lkdGg9IjEiPgogICAgPHBhdGggZD0iTTAgNjBoNjQwTTAgMTIwaDY0ME0wIDE4MGg2NDBNMCAyNDBoNjQwTTAgMzAwaDY0MCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI1MjAiIGN5PSI3MCIgcj0iOTAiIGZpbGw9IiMxNmEzNGEiIGZpbGwtb3BhY2l0eT0iMC4xMCIvPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjMwMCIgcj0iNzAiIGZpbGw9IiMxNmEzNGEiIGZpbGwtb3BhY2l0eT0iMC4wOCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMCA2MCkiPgogICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIyNDAiIHJ4PSIyNiIgZmlsbD0idXJsKCNwaCkiLz4KICAgIDxyZWN0IHg9IjEwIiB5PSIxNCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIyMTIiIHJ4PSIxOCIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjA2Ii8+CiAgICA8Y2lyY2xlIGN4PSI3NSIgY3k9IjkyIiByPSIzMCIgZmlsbD0iIzE2YTM0YSIvPgogICAgPHBhdGggZD0iTTU4IDkybDEyIDEzIDI0LTI3IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMTUwIiB3aWR0aD0iODIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuNTUiLz4KICAgIDxyZWN0IHg9IjQ2IiB5PSIxNzIiIHdpZHRoPSI1OCIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjM1Ii8+CiAgICA8cmVjdCB4PSIzNCIgeT0iMTk2IiB3aWR0aD0iODIiIGhlaWdodD0iMjYiIHJ4PSIxMyIgZmlsbD0iIzE2YTM0YSIvPgogIDwvZz4KICA8dGV4dCB4PSI1NiIgeT0iMTI4IiBmb250LWZhbWlseT0iQmUgVmlldG5hbSBQcm8sIFNlZ29lIFVJLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE2YTM0YSIgbGV0dGVyLXNwYWNpbmc9IjIiPlRQTVQ8L3RleHQ+CiAgPHRleHQgeD0iNTYiIHk9IjE3NiIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzgiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwYjEwMjAiPk5I4bqsTiBBQ0M8L3RleHQ+CiAgPHRleHQgeD0iNTYiIHk9IjIxNiIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwYjEwMjAiPkxJw4pOIFFVw4JOPC90ZXh0PgogIDx0ZXh0IHg9IjU2IiB5PSIyNTIiIGZvbnQtZmFtaWx5PSJCZSBWaWV0bmFtIFBybywgU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNGI1NTY4Ij5NaeG7hW4gcGjDrSDCtyBLaMO0bmcgdHLDuW5nIMK3IE3hu5dpIG5nw6B5PC90ZXh0Pgo8L3N2Zz4=", "blood": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YwNGE0YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YzBkMGQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+QlM8L3RleHQ+Cjwvc3ZnPg==", "default": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBiMTAyMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYTM1NTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+VFA8L3RleHQ+Cjwvc3ZnPg==", "delta": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVmNmI3YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMDI2MmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+REY8L3RleHQ+Cjwvc3ZnPg==", "fc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJlYzI3ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjRiMmMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+RkM8L3RleHQ+Cjwvc3ZnPg==", "ff": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZiOTIzYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YjI1MDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+RkY8L3RleHQ+Cjwvc3ZnPg==", "lqm": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzViN2NmYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxYjJhNmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+TFE8L3RleHQ+Cjwvc3ZnPg==", "pt": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNkNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTQ0NTAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+UFQ8L3RleHQ+Cjwvc3ZnPg==", "pubg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YwYjQyOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YTRiMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+UDwvdGV4dD4KPC9zdmc+", "tc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VmNDA2MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTBhMWMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+VEM8L3RleHQ+Cjwvc3ZnPg==", "zing": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByb2xlPSJpbWciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2E4NTVmNyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzYjBkNmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTAgMjRDMCAxMC43IDEwLjcgMCAyNCAwaDQ4YzEzLjMgMCAyNCAxMC43IDI0IDI0djE4QzYwIDMwIDIyIDQ4IDAgNzBaIiBmaWxsPSJ1cmwoI3MpIi8+CiAgPGNpcmNsZSBjeD0iNzYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjU1Ii8+CiAgPHRleHQgeD0iNDgiIHk9IjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgZm9udC1mYW1pbHk9IkJlIFZpZXRuYW0gUHJvLCBTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzQiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiIGxldHRlci1zcGFjaW5nPSItMSI+WlM8L3RleHQ+Cjwvc3ZnPg=="};
+
+/* =========================================================
+   TPMT — single file site + admin (GitHub Pages ready)
+   ========================================================= */
+const LS_DRAFT='tpmt_draft_v2', LS_PUB='tpmt_pub_v2', LS_AUTH='tpmt_auth_v2', LS_GET='tpmt_getkey_v2', LS_GH='tpmt_gh_v2';
+const ADMIN_EMAIL='admin@tpmt.app', ADMIN_PASS='Tpmt2026xKey';
+
+const DEFAULT_DATA = {
+  version: 2,
+  brand: {
+    name:'TPMT', tagline:'Kho game Android · Tải nhanh · Key miễn phí',
+    intro:'TPMT tổng hợp các bản game Android có menu mod, cập nhật liên tục. Tải game trực tiếp, nhận key miễn phí và xem ghi chú cài đặt ngay trên điện thoại.',
+    logo:'', heroTitle:'KHO GAME ANDROID TPMT', heroText:'Tải game tốc độ cao · Get key miễn phí · Cập nhật mỗi ngày',
+    dlColor:'#16a34a', keyColor:'#e11d2e',
+    footer:'TPMT — Kho game Android. Nội dung chỉ dành cho mục đích trải nghiệm cá nhân.'
+  },
+  telegram: {
+    url:'https://t.me/giomuadongbac09', label:'Telegram',
+    gateEnabled:true,
+    gateTitle:'Tham gia Telegram để nhận key',
+    gateBody:'Key được phát miễn phí trong nhóm Telegram TPMT. Vào nhóm rồi quay lại đây bấm "Tôi đã tham gia" để lấy key.',
+    gateButton:'Tôi đã tham gia — Nhận key',
+    gateFail:'Bạn cần tham gia Telegram trước khi nhận key.'
+  },
+  labels:{ updated:'ĐÃ UPDATE', statusOn:'ĐANG HOẠT ĐỘNG', statusOff:'BẢO TRÌ', size:'DUNG LƯỢNG', updatedAt:'CẬP NHẬT', status:'TRẠNG THÁI' },
+  notice:{
+    enabled:true, title:'CHÚ Ý QUAN TRỌNG!',
+    lines:[
+      'GET KEY MỘT LẦN LÀ CÓ KEY CỦA TẤT CẢ CÁC GAME TRONG DANH MỤC GAME KHÁC!',
+      'Không cần Get Key nhiều lần cho từng game.',
+      'Key dùng chung KHÔNG áp dụng cho PUBG và Liên Quân — hai game này có hệ thống key riêng.'
+    ]
+  },
+  getkey:{
+    cooldownH: 0,
+    groups:{
+      pubg:{ mode:'link', link:'https://getkeymafia.online/getkey/tientai', fixed:'', pool:[], note:'Key PUBG chỉ dùng cho game PUBG.' },
+      lienquan:{ mode:'link', link:'https://getkeymafia.online/getkey/tientai', fixed:'', pool:[], note:'Key Liên Quân chỉ dùng cho game Liên Quân.' },
+      shared:{ mode:'link', link:'https://gtraffic.io/JQmK8fU', fixed:'', pool:[], note:'Key này dùng được cho TẤT CẢ game trong mục "Game khác".' }
+    }
+  },
+  acc:{
+    mode:'link',
+    title:'NHẬN ACC LIÊN QUÂN',
+    subtitle:'Tài khoản Liên Quân phát miễn phí mỗi ngày',
+    body:'Hệ thống phát tài khoản Liên Quân miễn phí, mỗi ngày 2 acc — không trùng, không bán. Bấm nút bên dưới để vào trang nhận acc và làm theo hướng dẫn.',
+    buttonLabel:'NHẬN ACC LIÊN QUÂN',
+    link:'https://tpmt2026x.web.zaka.live/',
+    image:'', notes:[
+      'Mỗi người nhận tối đa theo số lượt hệ thống thông báo trong ngày.',
+      'Acc phát ra không hoàn lại, đổi mật khẩu ngay sau khi nhận.',
+      'Không chia sẻ acc cho người khác để tránh bị khoá.'
+    ],
+    accounts:[]
+  },
+  site:{ searchEnabled:true, showHero:true, showHomeSections:true, showAccButton:true, copyright:'© 2026 TPMT' },
+  games:[
+    { id:'pubg-red-tuni', name:'PUBG RED TUNI', tagline:'PUBG Mobile 4.7 · Menu mod an toàn', category:'pubg',
+      thumb:'thumbs/pubg', banner:'', version:'4.7', size:'1.3 GB', status:'on', getkeyUrl:'',
+      tags:['Menu mod','Bản 4.7'], notes:['Đăng nhập Facebook thì xoá app Facebook trong máy trước.','Đăng nhập Google bị treo màn hình → quét QR uỷ quyền để vào.','Cài file .apks cần app MT Manager hoặc SAI.'],
+      dls:[{id:'dl-pubg-1',label:'Tải APK PUBG 4.7',url:'https://www.mediafire.com/file/6tpsulf19lk2mz0/VNG_4.7_v2.apks/file',version:'4.7',size:'1.3 GB',note:'File .apks'}] },
+    { id:'lien-quan-tuni', name:'LIÊN QUÂN TUNI', tagline:'Liên Quân mùa 40 · Menu mod', category:'lienquan',
+      thumb:'thumbs/lqm', banner:'', version:'Mùa 40', size:'1.1 GB', status:'on', getkeyUrl:'',
+      tags:['2 bản','Menu mod'], notes:['Android cần tải app Garena để đăng nhập bằng Garena.','Bản tách gốc cài song song được với bản gốc trên máy.'],
+      dls:[{id:'dl-lqm-1',label:'Bản KHÔNG tách gốc (fix văng)',url:'https://www.mediafire.com/file/534v6k1fi1977bq/#LI%C3%8AN+QU%C3%82N+KH%C3%94NG+T%C3%81CH+G%E1%BB%90C+FIX+V%C4%82NG.apk/file',version:'Mùa 40',size:'1.1 GB',note:''},
+           {id:'dl-lqm-2',label:'Bản TÁCH GỐC (clone)',url:'https://www.mediafire.com/file/8h3nwtwzcraqtfg/#LI%C3%8AN+QU%C3%82N+T%C3%81CH+G%E1%BB%90C+FIX+V%C4%82NG_clone.apk/file',version:'Mùa 40',size:'1.1 GB',note:'Cài song song bản gốc'}] },
+    { id:'delta-force', name:'DELTA FORCE', tagline:'Menu Delta Force V1 · Kèm MT Manager', category:'other',
+      thumb:'thumbs/delta', banner:'', version:'V1', size:'850 MB', status:'on', getkeyUrl:'',
+      tags:['Menu mod','Kèm MT Manager'], notes:['Cài MT Manager trước, sau đó dùng MT Manager cài file .zip.'],
+      dls:[{id:'dl-delta-1',label:'Tải game (DETA_V1.zip)',url:'https://www.mediafire.com/file/nhmd8vxlt4h0dkg/DETA_V1.zip/file',version:'V1',size:'850 MB',note:'File .zip'},
+           {id:'dl-delta-2',label:'App MT Manager',url:'https://www.mediafire.com/file/75j1cpv9a36kd5r/MT+Manager.apk/file',version:'2.16',size:'18 MB',note:'Cần để cài file .zip'}] },
+    { id:'blood-strike', name:'BLOOD STRIKE', tagline:'Menu Blood Strike', category:'other',
+      thumb:'thumbs/blood', banner:'', version:'1.0', size:'1.6 GB', status:'on', getkeyUrl:'',
+      tags:['Menu mod'], notes:['Bật cho phép cài từ nguồn không rõ trước khi cài.'],
+      dls:[{id:'dl-blood-1',label:'Tải Blood Strike mod',url:'https://www.mediafire.com/file/w1vsf7dccsrjp7s/blood+strike.apk/file?dkey=9e4oh4ue87b&r=1569',version:'1.0',size:'1.6 GB',note:'APK'}] },
+    { id:'fc-mobile', name:'FC MOBILE', tagline:'FC Mobile + bản V1 kèm key', category:'other',
+      thumb:'thumbs/fc', banner:'', version:'V1', size:'1.9 GB', status:'on', getkeyUrl:'',
+      tags:['Menu mod','2 file'], notes:['FC Mobile phát key qua file V1, không qua trang get key.'],
+      dls:[{id:'dl-fc-1',label:'FC UPDATE (game)',url:'https://www.mediafire.com/file/cw5qxezj53etiew/FC+UPDATE.apk/file',version:'Update',size:'1.9 GB',note:'APK'},
+           {id:'dl-fc-2',label:'FC V1 (kèm key)',url:'https://www.mediafire.com/file/qz92t5ytm7gz1ac/FC+V1.apk/file',version:'V1',size:'1.9 GB',note:'Key nằm trong file V1'}] },
+    { id:'zingspeed', name:'ZINGSPEED MOBILE', tagline:'Hack Zing Speed · 2 file', category:'other',
+      thumb:'thumbs/zing', banner:'', version:'1.0', size:'620 MB', status:'on', getkeyUrl:'',
+      tags:['Menu mod','2 file'], notes:['Sau khi tải, đổi tên file .zip thành .apks rồi mới cài.','Đăng nhập bằng Facebook phải xoá app Facebook trước.'],
+      dls:[{id:'dl-zing-1',label:'Tải game (gofile)',url:'https://gofile.io/d/oYejhj6d',version:'1.0',size:'620 MB',note:'Tải xong đổi .zip → .apks'},
+           {id:'dl-zing-2',label:'App MT Manager',url:'https://www.mediafire.com/file/75j1cpv9a36kd5r/MT+Manager.apk/file',version:'2.16',size:'18 MB',note:''}] },
+    { id:'proxy-ff', name:'PROXY FF VN', tagline:'Hack Proxy Free Fire', category:'other',
+      thumb:'thumbs/ff', banner:'', version:'V2', size:'110 MB', status:'on', getkeyUrl:'',
+      tags:['Menu mod','Proxy VN'], notes:['Cài xong mở app, cấp quyền VPN rồi vào Free Fire.'],
+      dls:[{id:'dl-ff-1',label:'Tải game (zufile)',url:'https://zufile.com/f/CkasIGPJo9',version:'V2',size:'110 MB',note:'Proxy VN'}] },
+    { id:'play-together', name:'PLAY TOGETHER', tagline:'Hack Play Together 2.34.0', category:'other',
+      thumb:'thumbs/pt', banner:'', version:'2.34.0', size:'540 MB', status:'on', getkeyUrl:'',
+      tags:['Menu mod'], notes:['Xoá app auto click trong máy trước khi vào.','Đăng nhập acc Facebook + Zing: phải xoá app Facebook trước.'],
+      dls:[{id:'dl-pt-1',label:'Tải game (APK 2.34.0)',url:'https://www.mediafire.com/file/q7adxd2wyrrpjsi/PLAY+TOGETHER+VNG_2.34.0.apk/file?action=check',version:'2.34.0',size:'540 MB',note:'APK'}] },
+    { id:'toc-chien', name:'TỐC CHIẾN', tagline:'Hack Tốc Chiến V2', category:'other',
+      thumb:'thumbs/tc', banner:'', version:'V2', size:'1.4 GB', status:'on', getkeyUrl:'',
+      tags:['Menu mod'], notes:['Login Riot lỗi không nhập được: viết ra ghi chú rồi dán vào ô tài khoản / mật khẩu.'],
+      dls:[{id:'dl-tc-1',label:'Tải game (Tốc Chiến V2)',url:'https://www.mediafire.com/file/5rbugo47balzgyq/T%E1%BB%90C+CHI%E1%BA%BEN+V2.apk/file',version:'V2',size:'1.4 GB',note:'APK'}] },
+    { id:'8bp', name:'8 BALL POOL', tagline:'Hack 8BP', category:'other',
+      thumb:'thumbs/8bp', banner:'', version:'Update', size:'290 MB', status:'on', getkeyUrl:'',
+      tags:['Menu mod'], notes:['Copy key trước, vào game bấm đăng nhập là nó tự dán key.','Đăng nhập Facebook thì xoá app Facebook trong máy.'],
+      dls:[{id:'dl-8bp-1',label:'Tải game (8BP UPDATE)',url:'https://www.mediafire.com/file/co68b8zcf7pm8ym/8+BALL+POOL+UPDATE.apk/file',version:'Update',size:'290 MB',note:'APK'}] }
+  ]
+};
+
+/* ---------- helpers ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => (p||'id')+'-'+Math.random().toString(36).slice(2,8)+(Date.now().toString(36).slice(-3));
+const clone = o => JSON.parse(JSON.stringify(o));
+const isData = v => typeof v==='string' && v.startsWith('data:');
+function thumbSrc(t){ if(!t) return ''; if(isData(t)) return t; return THUMBS[String(t).replace(/^thumbs\//,'')] || THUMBS.default || ''; }
+function getPath(o,p){ return p.split('.').reduce((a,k)=>a==null?a:a[k],o); }
+function setPath(o,p,v){ const parts=p.split('.'); const last=parts.pop(); let t=o; for(const k of parts){ if(t[k]==null) t[k]={}; t=t[k]; } t[last]=v; }
+function loadJSON(k,fb){ try{ const r=localStorage.getItem(k); return r?JSON.parse(r):fb; }catch(e){ return fb; } }
+function saveJSON(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ toast('Bộ nhớ trình duyệt đầy — thử ảnh nhỏ hơn'); return false; } }
+function toast(msg){ const r=$('#toast-root'); if(!r) return; r.innerHTML = `<div class="toast">${esc(msg)}</div>`; clearTimeout(window.__tt); window.__tt=setTimeout(()=>r.innerHTML='',2400); }
+function openURL(u){ if(!u) return toast('Chưa có link'); window.open(u,'_blank','noopener'); }
+function copyText(t){ const done=()=>toast('Đã copy key'); const fb=()=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){ toast('Copy thủ công: '+t); } ta.remove(); }; if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(done).catch(fb); } else fb(); }
+function fmtDate(ts){ try{ const d=new Date(ts); return d.toLocaleString('vi-VN',{hour12:false}); }catch(e){ return ''; } }
+
+/* ---------- icons ---------- */
+const IC = {
+  dl:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>',
+  key:'<circle cx="8" cy="8" r="4.5"/><path d="M11.5 11.5L21 21m-4-4l3-3m-6 0l3-3"/>',
+  tg:'<path d="M21 4L3 11l5 2 2 5 3-4 5 3 3-13z"/>',
+  home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+  game:'<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 12h3M8.5 10.5v3M16 12h.01M18.5 14h.01"/>',
+  users:'<circle cx="9" cy="8" r="3.4"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 5.5a3 3 0 010 5.4M18 20a5 5 0 00-3-4.5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>',
+  next:'<path d="M9 6l6 6-6 6"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/>',
+  warn:'<path d="M12 3l9.5 17H2.5L12 3z"/><path d="M12 9v5M12 17.5h.01"/>',
+  cog:'<circle cx="12" cy="12" r="3"/><path d="M20 12h1M3 12h1M12 3v1M12 20v1M18.5 5.5l-.7.7M6.2 17.8l-.7.7M18.5 18.5l-.7-.7M6.2 6.2l-.7-.7"/>',
+  box:'<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5-9 9"/>',
+  link:'<path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/>',
+  save:'<path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M7 3v6h10M7 21v-8h10v8"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  up:'<path d="M12 17V4m0 0L6 10m6-6l6 6M4 20h16"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+  refresh:'<path d="M21 12a9 9 0 11-3-6.7M21 3v6h-6"/>',
+  cloud:'<path d="M17.5 19a4.5 4.5 0 000-9 6 6 0 00-11.6 1.6A3.5 3.5 0 006.5 19h11z"/>',
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1h5"/>',
+  check:'<path d="M4 12l5 5L20 6"/>',
+  note:'<path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
+  logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>'
+};
+const ic = (n,cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]||''}</svg>`;
+
+/* ---------- state ---------- */
+let DATA = null, WORK = null, IS_ADMIN = false, SECTION='dash', OPEN_GAME=null, OPEN_GAME_EDIT=false;
+const CATS = {
+  pubg:{ name:'PUBG ANDROID', short:'PUBG' },
+  lienquan:{ name:'LIÊN QUÂN ANDROID', short:'Liên Quân' },
+  other:{ name:'CÁC GAME KHÁC', short:'Game khác' },
+  acc:{ name:'NHẬN ACC LIÊN QUÂN', short:'Nhận Acc' }
+};
+const CAT_ORDER = ['pubg','lienquan','other'];
+
+async function boot(){
+  const base = clone(DEFAULT_DATA);
+  const pub = loadJSON(LS_PUB, null);
+  let remote = null;
+  try{
+    const r = await fetch('data.json?t='+Date.now(), {cache:'no-store'});
+    if(r.ok){ const j = await r.json(); if(j && j.games && j.games.length) remote = j; }
+  }catch(e){}
+  DATA = remote ? clone(remote) : (pub ? clone(pub) : base);
+  WORK = loadJSON(LS_DRAFT, null) || clone(DATA);
+  IS_ADMIN = !!loadJSON(LS_AUTH, null);
+  route();
+  window.addEventListener('hashchange', route);
+}
+
+/* ===================== SITE RENDER ===================== */
+function route(){
+  closeModal();
+  const raw = location.hash.replace(/^#\/?/,'');
+  const parts = raw.split('/').filter(Boolean);
+  if(parts[0]==='admin'){ renderAdmin(); return; }
+  let page='home', param='';
+  if(CAT_ORDER.includes(parts[0]) || parts[0]==='acc'){ page=parts[0]; }
+  else if(parts[0]==='game'){ page='game'; param=parts[1]||''; }
+  renderSite(page, param);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function headerHTML(){
+  const b = DATA.brand;
+  const logo = b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}">` : esc((b.name||'TP').slice(0,2).toUpperCase());
+  return `<header class="hd"><div class="wrap hd-in">
+    <a class="logo" href="#/" aria-label="${esc(b.name)}">${logo}</a>
+    <a class="brand-txt" href="#/">
+      <span class="brand-name">${esc(b.name)}</span>
+      <span class="brand-tag">${esc(b.tagline)}</span>
+    </a>
+    <div class="hd-right">
+      <a class="tg-btn" href="${esc(DATA.telegram.url)}" target="_blank" rel="noopener">${ic('tg')}<span>Telegram</span></a>
+    </div>
+  </div></header>`;
+}
+
+function navHTML(active){
+  const items = [
+    ['#/pubg','PUBG','game'],
+    ['#/lienquan','Liên Quân','game'],
+    ['#/other','Game khác','box'],
+    ['#/acc','Nhận Acc','users']
+  ];
+  return `<nav class="nav">${items.map(([h,l,i])=>`
+    <a href="${h}" class="${active===h?'on':''}">${ic(i)}<span>${l}</span></a>`).join('')}</nav>`;
+}
+
+function footerHTML(){
+  return `<footer class="ft wrap">
+    <div><b>${esc(DATA.brand.name)}</b> — ${esc(DATA.brand.footer)}</div>
+    <div style="margin-top:6px">${esc(DATA.site.copyright)} · <a href="#/admin" style="color:#94a3b8">Admin</a></div>
+  </footer>`;
+}
+
+function renderSite(page, param){
+  const app = $('#app');
+  const b = DATA.brand;
+  document.documentElement.style.setProperty('--green', b.dlColor||'#16a34a');
+  document.documentElement.style.setProperty('--red', b.keyColor||'#e11d2e');
+  document.title = (b.name||'TPMT')+' — '+(b.tagline||'Kho game Android');
+  let inner='', active='';
+  if(page==='home') inner = homeHTML();
+  else if(page==='acc'){ inner = accHTML(); active='#/acc'; }
+  else if(page==='game'){ inner = detailHTML(param); }
+  else { inner = listHTML(page); active='#/'+page; }
+  app.innerHTML = `<div>${headerHTML()}<main class="wrap">${inner}</main>${footerHTML()}</div>${navHTML(active)}`;
+}
+
+/* ---------- cards ---------- */
+function rowHTML(g){
+  const th = thumbSrc(g.thumb);
+  const off = g.status==='off';
+  return `<article class="row" data-gid="${esc(g.id)}">
+    <a href="#/game/${esc(g.id)}" style="display:flex;align-items:center;gap:11px;flex:1;min-width:0">
+      ${th?`<img class="row-thumb" src="${esc(th)}" alt="${esc(g.name)}" loading="lazy">`:`<div class="row-thumb ph">${esc((g.name||'G')[0])}</div>`}
+      <div class="row-main">
+        <div class="row-name">${esc(g.name)}</div>
+        <div class="row-meta">
+          ${g.version?`<span>${esc(g.version)}</span>`:''}
+          ${g.size?`<span class="dot"></span><span>${esc(g.size)}</span>`:''}
+          ${off?`<span class="dot"></span><span style="color:#b45309;font-weight:700">Bảo trì</span>`:''}
+        </div>
+      </div>
+    </a>
+    <div class="row-acts">
+      <button class="btn btn-dl" data-action="download" data-gid="${esc(g.id)}">${ic('dl')}<span>TẢI</span></button>
+      ${g.category!=='acc'?`<button class="btn btn-key" data-action="getkey" data-gid="${esc(g.id)}">${ic('key')}<span>KEY</span></button>`:''}
+    </div>
+  </article>`;
+}
+
+function noticeHTML(){
+  const n = DATA.notice; if(!n.enabled) return '';
+  return `<div class="notice"><h3>${ic('warn')}${esc(n.title)}</h3>
+    <ul>${n.lines.filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`;
+}
+
+function gamesBy(cat){ return DATA.games.filter(g=>g.category===cat); }
+
+/* ---------- home ---------- */
+function homeHTML(){
+  const b = DATA.brand;
+  const pubg = gamesBy('pubg'), lq = gamesBy('lienquan'), other = gamesBy('other');
+  const count = DATA.games.length;
+  const hero = DATA.site.showHero ? `<div class="hero"><div class="hero-card">
+      <h1>${esc(b.heroTitle)}</h1>
+      <p>${esc(b.heroText)}</p>
+      <div class="hero-pills">
+        <span class="pill">${count} game</span>
+        <span class="pill">Key miễn phí</span>
+        <span class="pill">Android APK</span>
+      </div>
+    </div></div>` : '';
+  const sec = (title, hint, list, href) => list.length? `<section class="sec">
+      <div class="sec-hd"><h2>${esc(title)}</h2><span class="cnt">${list.length}</span>
+        <a class="more" href="${href}">Xem tất cả ›</a></div>
+      ${hint||''}
+      <div class="list">${list.map(rowHTML).join('')}</div>
+    </section>`:'';
+  return `${hero}
+    ${sec('PUBG ANDROID','', pubg.slice(0,4), '#/pubg')}
+    ${sec('LIÊN QUÂN ANDROID','', lq.slice(0,4), '#/lienquan')}
+    ${sec('CÁC GAME KHÁC', noticeHTML(), other.slice(0,6), '#/other')}
+    ${DATA.site.showAccButton?`<section class="sec"><div class="card" style="background:linear-gradient(135deg,#f0fdf4,#f8fafc)">
+      <h3>${ic('users')}NHẬN ACC LIÊN QUÂN</h3>
+      <p style="margin-bottom:11px">${esc(DATA.acc.subtitle)}</p>
+      <a class="btn btn-dl btn-lg btn-block" href="#/acc">${ic('users')}<span>${esc(DATA.acc.buttonLabel)}</span></a>
+    </div></section>`:''}`;
+}
+
+/* ---------- category list ---------- */
+function listHTML(cat){
+  const list = gamesBy(cat);
+  const c = CATS[cat];
+  const search = DATA.site.searchEnabled ? `<div class="search">${ic('search')}
+      <input id="q" type="search" placeholder="Tìm game trong ${esc(c.short)}..." autocomplete="off"></div>`:'';
+  return `<div class="crumbs"><a href="#/">⌂ Trang chủ</a><span class="sep">›</span><span>${esc(c.short)}</span></div>
+    <div class="sec" style="margin-top:6px">
+      <div class="sec-hd"><h2>${esc(c.name)}</h2><span class="cnt">${list.length}</span></div>
+      ${cat==='other'?noticeHTML():''}
+      ${search}
+      <div class="list" id="glist">${list.length?list.map(rowHTML).join(''):'<div class="empty">Chưa có game nào trong mục này.</div>'}</div>
+      <div class="empty hide" id="nores">Không tìm thấy game phù hợp.</div>
+    </div>`;
+}
+
+/* ---------- game detail ---------- */
+function findGame(id){ return DATA.games.find(g=>g.id===id); }
+function detailHTML(id){
+  const g = findGame(id);
+  if(!g) return `<div class="crumbs"><a href="#/">⌂ Trang chủ</a></div><div class="empty" style="margin-top:16px">Game không tồn tại hoặc đã bị xoá.</div>`;
+  const c = CATS[g.category];
+  const th = thumbSrc(g.thumb);
+  const banner = g.banner
+    ? `<img src="${esc(g.banner)}" alt="${esc(g.name)}">`
+    : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:linear-gradient(135deg,#0f172a,#1e293b 55%,#334155)">
+         <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-.4px;text-align:center;padding:0 18px">${esc(g.name)}</div>
+         <div style="font-size:11.5px;color:#94a3b8;font-weight:700;letter-spacing:1px">TPMT · ANDROID</div>
+       </div>`;
+  const dls = (g.dls||[]);
+  const notes = (g.notes||[]).filter(Boolean);
+  const related = DATA.games.filter(x=>x.category===g.category && x.id!==g.id).slice(0,4);
+  return `<div class="crumbs"><a href="#/">⌂ Trang chủ</a><span class="sep">›</span>
+      <a href="#/${g.category}">${esc(c.short)}</a><span class="sep">›</span><span>${esc(g.name)}</span></div>
+    <a class="back" href="#/${g.category}">${ic('back')}Quay lại danh sách</a>
+    <div class="banner">${banner}</div>
+    <div class="detail-hd">
+      ${th?`<img src="${esc(th)}" alt="${esc(g.name)}">`:`<div class="ph">${esc(g.name[0])}</div>`}
+      <div style="min-width:0">
+        <h1 class="detail-title">${esc(g.name)}</h1>
+        <div class="chips">
+          <span class="chip ok">${esc(DATA.labels.updated)}</span>
+          <span class="chip">${esc(g.version||'—')}</span>
+          ${g.size?`<span class="chip">${esc(g.size)}</span>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="k">${esc(DATA.labels.updatedAt)}</div><div class="v">${esc(DATA.labels.updated)}</div></div>
+      <div class="info-card"><div class="k">${esc(DATA.labels.status)}</div><div class="v">${g.status==='off'?esc(DATA.labels.statusOff):esc(DATA.labels.statusOn)}</div></div>
+    </div>
+    ${g.tagline?`<p style="color:#475569;font-size:13px;margin:0 0 4px">${esc(g.tagline)}</p>`:''}
+    <div class="actions">
+      <button class="btn btn-dl btn-lg" data-action="download" data-gid="${esc(g.id)}">${ic('dl')}<span>TẢI GAME NGAY</span></button>
+      ${g.category!=='acc'?`<button class="btn btn-key btn-lg" data-action="getkey" data-gid="${esc(g.id)}">${ic('key')}<span>GET KEY</span></button>`:''}
+    </div>
+    ${dls.length>1?`<div class="card"><h3>${ic('box')}TẤT CẢ FILE TẢI</h3>
+      ${dls.map(d=>`<div class="dl-item"><div class="lb"><b>${esc(d.label)}</b><small>${esc([d.version,d.size,d.note].filter(Boolean).join(' · '))}</small></div>
+        <button class="btn btn-dl" data-action="openurl" data-url="${esc(d.url)}">${ic('dl')}<span>TẢI</span></button></div>`).join('')}
+    </div>`:''}
+    ${notes.length?`<div class="card"><h3>${ic('note')}LƯU Ý KHI CÀI</h3><ul>${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:''}
+    ${g.category==='other'?noticeHTML():''}
+    ${related.length?`<div class="sec"><div class="sec-hd"><h2>Game cùng mục</h2></div>
+      <div class="list">${related.map(rowHTML).join('')}</div></div>`:''}`;
+}
+
+/* ---------- acc page ---------- */
+function accHTML(){
+  const a = DATA.acc;
+  const img = a.image ? `<div class="banner" style="margin-bottom:14px"><img src="${esc(a.image)}" alt="acc"></div>` : '';
+  const isList = a.mode==='list';
+  const accs = (a.accounts||[]);
+  const list = isList ? `<div class="card"><h3>${ic('users')}ACC CÓ SẴN (${accs.filter(x=>x.status!=='used').length})</h3>
+      <div class="acc-list">
+        ${accs.length?accs.map((x,i)=>`<div class="acc-item">
+            <div style="min-width:0;filter:${x.status==='used'?'blur(0)':''}">
+              <div class="u">${esc(x.user||'—')}</div>
+              <div class="p" data-pass="${esc(x.pass||'')}">••••••••</div>
+            </div>
+            <span class="st">${x.status==='used'?'ĐÃ LẤY':'CÒN'}</span>
+            <button class="btn btn-ghost" data-action="acc-show" data-idx="${i}">${ic('key')}<span>XEM</span></button>
+          </div>`).join(''):'<div class="empty">Hôm nay chưa có acc mới.</div>'}
+      </div></div>` : '';
+  return `<div class="crumbs"><a href="#/">⌂ Trang chủ</a><span class="sep">›</span><span>Nhận Acc</span></div>
+    <div class="acc-hero">
+      <h1>${esc(a.title)}</h1>
+      <p>${esc(a.subtitle)}</p>
+      ${img}
+      <p>${esc(a.body)}</p>
+      ${isList?'':`<button class="btn btn-dl btn-lg btn-block" data-action="acc-open" id="accBtn">${ic('users')}<span>${esc(a.buttonLabel)}</span></button>`}
+    </div>
+    ${list}
+    ${(a.notes||[]).filter(Boolean).length?`<div class="card"><h3>${ic('note')}LƯU Ý</h3><ul>${a.notes.filter(Boolean).map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`:''}`;
+}
+
+/* ===================== ACTIONS ===================== */
+const PENDING = { gameId:null, group:null, kind:null };
+
+function groupOf(g){ return g.category==='pubg'?'pubg':(g.category==='lienquan'?'lienquan':'shared'); }
+
+function sDownload(gameId){
+  const g = findGame(gameId); if(!g) return;
+  if(!g.dls || !g.dls.length) return toast('Game chưa có file tải');
+  if(g.dls.length===1) return openURL(g.dls[0].url);
+  location.hash = '#/game/'+g.id;
+  toast('Chọn file tải bên dưới');
+}
+
+function sGetKey(gameId){
+  const g = findGame(gameId);
+  if(!g) return;
+  if(g.status==='off') return toast('Game đang bảo trì, chưa phát key');
+  if(g.getkeyUrl){ // per-game override
+    PENDING.gameId=g.id; PENDING.kind='url'; PENDING.url=g.getkeyUrl;
+    return gateThen('url');
+  }
+  PENDING.gameId=g.id; PENDING.kind='key'; PENDING.group=groupOf(g);
+  gateThen('key');
+}
+function sAcc(mode){
+  PENDING.kind='acc'; PENDING.accMode=mode;
+  gateThen('acc');
+}
+function gateThen(next){
+  PENDING.next = next;
+  if(DATA.telegram.gateEnabled) return showGate();
+  continueFlow();
+}
+function showGate(){
+  const t = DATA.telegram;
+  modalHTML(`<button class="mdl-x" data-action="close-modal">${ic('x')}</button>
+    <h3>${ic('tg')}${esc(t.gateTitle)}</h3>
+    <p>${esc(t.gateBody)}</p>
+    <a class="btn btn-ghost btn-lg btn-block" href="${esc(t.url)}" target="_blank" rel="noopener" style="margin-bottom:9px" data-action="mark-joined">${ic('tg')}<span>1. Vào nhóm Telegram</span></a>
+    <label class="chk"><input type="checkbox" id="joinedChk"><span>Tôi đã vào nhóm Telegram và ở lại trong nhóm</span></label>
+    <button class="btn btn-dl btn-lg btn-block" data-action="gate-go">${esc(t.gateButton)}</button>
+    <p class="note-sm" style="margin-top:10px">${esc(t.gateFail)}</p>`);
+}
+function continueFlow(){
+  const next = PENDING.next;
+  if(next==='url'){ closeModal(); return openURL(PENDING.url); }
+  if(next==='acc'){
+    closeModal();
+    if(PENDING.accMode==='list'){ location.hash='#/acc'; return; }
+    return openURL(DATA.acc.link);
+  }
+  // key
+  const g = findGame(PENDING.gameId);
+  const grp = DATA.getkey.groups[PENDING.group] || {};
+  const label = PENDING.group==='shared' ? 'KEY DÙNG CHUNG — ÁP DỤNG CHO TẤT CẢ GAME MỤC "GAME KHÁC"' :
+                (PENDING.group==='pubg' ? 'KEY RIÊNG CHO PUBG' : 'KEY RIÊNG CHO LIÊN QUÂN');
+  if(grp.mode==='link'){
+    return modalHTML(`<button class="mdl-x" data-action="close-modal">${ic('x')}</button>
+      <h3>${ic('key')}LẤY KEY</h3>
+      <p>${esc(label)}</p>
+      <div class="notice" style="margin:0 0 12px"><ul><li>${esc(grp.note||'Mở trang Get Key, làm theo hướng dẫn để nhận key.')}</li></ul></div>
+      <button class="btn btn-key btn-lg btn-block" data-action="openurl" data-url="${esc(grp.link)}" style="margin-bottom:8px">${ic('ext')}<span>MỞ TRANG GET KEY</span></button>
+      ${g?`<a class="btn btn-dl btn-lg btn-block" href="#/game/${esc(g.id)}" data-action="close-modal">${ic('dl')}<span>Tải ${esc(g.name)}</span></a>`:''}
+      <p class="note-sm" style="margin-top:10px">Lưu key lại để dùng cho lần chơi sau.</p>`);
+  }
+  const st = loadJSON(LS_GET, {});
+  const gs = st[PENDING.group] = st[PENDING.group] || {used:[], last:0};
+  const cd = Number(DATA.getkey.cooldownH||0);
+  if(cd>0 && gs.last){
+    const left = gs.last + cd*3600e3 - Date.now();
+    if(left>0){
+      const h = Math.floor(left/3600e3), m = Math.max(0, Math.round((left%3600e3)/60e3));
+      return modalHTML(`<button class="mdl-x" data-action="close-modal">${ic('x')}</button>
+        <h3>${ic('warn')}Vui lòng chờ</h3>
+        <p>Bạn vừa lấy key. Thử lại sau <b>${h>0?h+' giờ ':''}${m} phút</b>.</p>
+        <button class="btn btn-ghost btn-lg btn-block" data-action="close-modal">Đóng</button>`);
+    }
+  }
+  let key='';
+  if(grp.mode==='fixed'){ key = grp.fixed||''; }
+  else {
+    const pool = (grp.pool||[]).map(x=>typeof x==='string'?x:(x.k||''));
+    key = pool.find(k=>k && !(gs.used||[]).includes(k)) || '';
+    if(!key){
+      return modalHTML(`<button class="mdl-x" data-action="close-modal">${ic('x')}</button>
+        <h3>${ic('warn')}Đã hết key hôm nay</h3>
+        <p>Kho key tạm hết. Vào nhóm Telegram để nhận key mới, admin sẽ bổ sung thêm.</p>
+        <a class="btn btn-ghost btn-lg btn-block" href="${esc(DATA.telegram.url)}" target="_blank" rel="noopener">${ic('tg')}<span>Vào Telegram nhận key</span></a>`);
+    }
+    gs.used = (gs.used||[]).concat([key]);
+    gs.last = Date.now();
+    saveJSON(LS_GET, st);
+  }
+  if(grp.mode==='fixed'){ gs.last = Date.now(); saveJSON(LS_GET, st); }
+  modalHTML(`<button class="mdl-x" data-action="close-modal">${ic('x')}</button>
+    <h3>${ic('key')}KEY CỦA BẠN</h3>
+    <p>${esc(label)}</p>
+    <div class="key-box"><div class="k" id="keyVal">${esc(key)}</div><small>${esc(grp.note||'')}</small></div>
+    <button class="btn btn-dl btn-lg btn-block" data-action="copy-key" data-key="${esc(key)}" style="margin-bottom:8px">${ic('copy')}<span>COPY KEY</span></button>
+    ${g?`<a class="btn btn-key btn-lg btn-block" href="#/game/${esc(g.id)}" data-action="close-modal" style="margin-bottom:8px">${ic('dl')}<span>Tải ${esc(g.name)}</span></a>`:''}
+    <a class="btn btn-ghost btn-lg btn-block" href="${esc(DATA.telegram.url)}" target="_blank" rel="noopener">${ic('tg')}<span>Vào Telegram hỗ trợ</span></a>`);
+}
+
+function modalHTML(html){ $('#modal-root').innerHTML = `<div class="ovl" data-overlay="1"><div class="mdl">${html}</div></div>`; }
+function closeModal(){ $('#modal-root').innerHTML=''; }
+
+document.addEventListener('click', e=>{
+  const ovl = e.target.closest('[data-overlay]');
+  if(ovl && e.target===ovl){ return closeModal(); }
+  const el = e.target.closest('[data-action]'); if(!el) return;
+  const a = el.dataset.action;
+  switch(a){
+    case 'close-modal': return closeModal();
+    case 'download': e.preventDefault(); return sDownload(el.dataset.gid);
+    case 'getkey': e.preventDefault(); return sGetKey(el.dataset.gid);
+    case 'openurl': e.preventDefault(); return openURL(el.dataset.url);
+    case 'gate-go': {
+      const chk = $('#joinedChk');
+      if(chk && !chk.checked) return toast(DATA.telegram.gateFail);
+      return continueFlow();
+    }
+    case 'mark-joined': return;
+    case 'copy-key': return copyText(el.dataset.key||$('#keyVal')?.textContent||'');
+    case 'acc-open': return sAcc('link');
+    case 'acc-show': {
+      const i = Number(el.dataset.idx);
+      const acc = (DATA.acc.accounts||[])[i]; if(!acc) return;
+      PENDING.accIndex = i; PENDING.kind='accshow';
+      if(DATA.telegram.gateEnabled){
+        PENDING.next='accshow';
+        return showGate();
+      }
+      return revealAcc(i);
+    }
+    default:
+      if(typeof adminAction==='function') return adminAction(a, el, e);
+  }
+});
+
+function revealAcc(i){
+  const acc = (DATA.acc.accounts||[])[i]; if(!acc) return;
+  modalHTML(`<button class="mdl-x" data-action="close-modal">${ic('x')}</button>
+    <h3>${ic('users')}ACC LIÊN QUÂN</h3>
+    <div class="key-box" style="text-align:left">
+      <div style="font-size:11px;color:#94a3b8;font-weight:800">TÀI KHOẢN</div>
+      <div class="k" style="font-size:15px">${esc(acc.user||'')}</div>
+      <div style="font-size:11px;color:#94a3b8;font-weight:800;margin-top:8px">MẬT KHẨU</div>
+      <div class="k" style="font-size:15px">${esc(acc.pass||'')}</div>
+      ${acc.note?`<small>${esc(acc.note)}</small>`:''}
+    </div>
+    <button class="btn btn-dl btn-lg btn-block" data-action="copy-acc" data-idx="${i}">${ic('copy')}<span>COPY TÀI KHOẢN</span></button>`);
+}
+
+// extend flow for acc reveal
+const _continueFlow = continueFlow;
+continueFlow = function(){
+  if(PENDING.next==='accshow'){ closeModal(); return revealAcc(PENDING.accIndex||0); }
+  return _continueFlow();
+};
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-action="copy-acc"]'); if(!el) return;
+  const acc = (DATA.acc.accounts||[])[Number(el.dataset.idx)];
+  if(acc) copyText((acc.user||'')+' | '+(acc.pass||''));
+});
+document.addEventListener('input', e=>{
+  if(e.target.id==='q'){
+    const q = e.target.value.trim().toLowerCase();
+    let shown=0;
+    $$('#glist .row').forEach(r=>{
+      const g = findGame(r.dataset.gid);
+      const hit = !q || (g.name+' '+(g.tagline||'')).toLowerCase().includes(q);
+      r.style.display = hit?'':'none'; if(hit) shown++;
+    });
+    const no = $('#nores'); if(no) no.classList.toggle('hide', shown>0 || !q);
+  }
+  if(e.target.dataset && e.target.dataset.bind && WORK){ adminBind(e.target); }
+});
+document.addEventListener('change', e=>{
+  if(e.target.dataset && e.target.dataset.bind && WORK){ adminBind(e.target); }
+});
+
+/* ===================== ADMIN ===================== */
+function renderAdmin(){
+  const app = $('#app');
+  if(!IS_ADMIN){ app.innerHTML = loginHTML(); return; }
+  const pane = { dash:paneDash, pubg:paneGames, lienquan:paneGames, other:paneGames, acc:paneAcc, files:paneFiles, keys:paneKeys, notes:paneNotes, brand:paneBrand, telegram:paneTelegram, site:paneSite }[SECTION] || paneDash;
+  app.innerHTML = `<div class="adm">
+    <div class="adm-hd"><div class="adm-hd-in">
+      <div class="logo" style="width:32px;height:32px;border-radius:9px;font-size:12px">${esc((WORK.brand.name||'TP').slice(0,2).toUpperCase())}</div>
+      <div class="t">${esc(WORK.brand.name)} ADMIN<small>Bảng điều khiển website</small></div>
+      <div class="sp">
+        <a class="btn-sm" href="#/" target="_blank">${ic('ext')}<span>Xem web</span></a>
+        <button class="btn-sm" data-action="adm-logout">${ic('logout')}</button>
+      </div>
+    </div></div>
+    <div class="adm-body">
+      <div class="side">${sideHTML()}</div>
+      <div class="pane">${pane()}</div>
+    </div>
+  </div>`;
+}
+
+function loginHTML(){
+  return `<div class="login"><div class="login-card">
+    <div class="logo" style="width:44px;height:44px;border-radius:12px;margin-bottom:12px">TP</div>
+    <h1>TPMT Admin</h1>
+    <p>Đăng nhập để quản lý toàn bộ website.</p>
+    <div class="f"><label>Email</label><input type="email" id="lgEmail" placeholder="admin@tpmt.app" autocomplete="username"></div>
+    <div class="f"><label>Mật khẩu</label><input type="password" id="lgPass" placeholder="••••••••" autocomplete="current-password"></div>
+    <div id="lgErr"></div>
+    <button class="btn btn-pri btn-lg btn-block" data-action="adm-login">Đăng nhập</button>
+    <p style="margin:14px 0 0;text-align:center"><a href="#/" style="color:#64748b;font-size:12px">← Về trang chủ</a></p>
+  </div></div>`;
+}
+function doLogin(){
+  const e = ($('#lgEmail')?.value||'').trim(), p = $('#lgPass')?.value||'';
+  if(e.toLowerCase()===ADMIN_EMAIL.toLowerCase() && p===ADMIN_PASS){
+    saveJSON(LS_AUTH,{email:e,at:Date.now()}); IS_ADMIN=true; renderAdmin(); toast('Đã đăng nhập');
+  } else {
+    const box = $('#lgErr'); if(box) box.innerHTML = `<div class="alert err">Sai email hoặc mật khẩu.</div>`;
+  }
+}
+
+const SIDE = [
+  ['dash','Tổng quan','db'],
+  ['pubg','Quản lý PUBG','game'],
+  ['lienquan','Quản lý Liên Quân','game'],
+  ['other','Quản lý game khác','box'],
+  ['acc','Nhận Acc Liên Quân','users'],
+  ['files','Quản lý file tải','dl'],
+  ['keys','Get Key & đường link','key'],
+  ['notes','Quản lý Lưu Ý','note'],
+  ['brand','Hình ảnh & thương hiệu','img'],
+  ['telegram','Cài đặt Telegram','tg'],
+  ['site','Cài đặt website','cog']
+];
+function sideHTML(){
+  return SIDE.map(([k,l,i])=>`<button data-action="adm-sec" data-sec="${k}" class="${SECTION===k?'on':''}">${ic(i)}<span>${l}</span></button>`).join('');
+}
+
+/* ---------- form helpers ---------- */
+function f(label, input, hint){ return `<div class="f"><label>${esc(label)}</label>${input}${hint?`<div class="hint">${hint}</div>`:''}</div>`; }
+function txt(path, val, ph){ return `<input type="text" data-bind="${path}" value="${esc(val==null?'':val)}" placeholder="${esc(ph||'')}">`; }
+function num(path, val){ return `<input type="number" data-bind="${path}" value="${esc(val==null?'':val)}">`; }
+function area(path, val, rows){ return `<textarea data-bind="${path}" rows="${rows||4}">${esc((val||[]).join ? (Array.isArray(val)?val.join('\n'):val) : (val||''))}</textarea>`; }
+function sel(path, val, opts){ return `<select data-bind="${path}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(val)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select>`; }
+function chk(path, val, label){ return `<label class="chk" style="margin:0 0 10px"><input type="checkbox" data-bind="${path}" data-type="bool" ${val?'checked':''}><span>${esc(label)}</span></label>`; }
+function imgField(path, val, label, maxPx){
+  const src = path.includes('thumb')||path.includes('logo') ? thumbSrc(val) : (val||'');
+  return `<div class="f"><label>${esc(label)}</label>
+    <div class="row2">
+      ${src?`<img src="${esc(src)}" class="thumbsm" alt="">`:`<div class="thumbsm" style="display:grid;place-items:center;color:#cbd5e1">${ic('img')}</div>`}
+      <button class="btn-sm" data-action="adm-pick" data-path="${path}" data-max="${maxPx||320}">${ic('up')}<span>Upload ảnh</span></button>
+      ${val?`<button class="btn-sm" data-action="adm-clear-img" data-path="${path}">${ic('x')}</button>`:''}
+    </div>
+    <input type="text" data-bind="${path}" value="${esc(isData(val)?'':(val||''))}" placeholder="hoặc dán URL ảnh (https://...)" style="margin-top:7px">
+    ${isData(val)?'<div class="hint" style="color:#15803d">Đang dùng ảnh upload (đã lưu trong dữ liệu).</div>':''}
+  </div>`;
+}
+
+/* ---------- dashboard ---------- */
+function paneDash(){
+  const g = WORK.games;
+  const cnt = c => g.filter(x=>x.category===c).length;
+  const dls = g.reduce((a,x)=>a+(x.dls||[]).length,0);
+  const lastPub = loadJSON(LS_PUB+'_at', 0);
+  const gh = loadJSON(LS_GH, {}) || {};
+  return `
+  <div class="pcard">
+    <h3>${ic('db')}Tổng quan</h3>
+    <p class="desc">Toàn bộ nội dung web lấy từ dữ liệu này. Sửa ở đây → bấm Xuất bản → web chính cập nhật.</p>
+    <div class="stats">
+      <div class="stat"><b>${cnt('pubg')}</b><small>Game PUBG</small></div>
+      <div class="stat"><b>${cnt('lienquan')}</b><small>Game Liên Quân</small></div>
+      <div class="stat"><b>${cnt('other')}</b><small>Game khác</small></div>
+      <div class="stat"><b>${dls}</b><small>File tải</small></div>
+    </div>
+    <div class="alert info" style="margin-top:12px">${lastPub?`Xuất bản gần nhất: <b>${esc(fmtDate(lastPub))}</b>`:'Chưa xuất bản lần nào trên trình duyệt này.'}</div>
+  </div>
+
+  <div class="pcard">
+    <h3>${ic('cloud')}Xuất bản website</h3>
+    <p class="desc">Bấm Xuất bản để đẩy dữ liệu lên GitHub (data.json). Nếu chưa nối GitHub, tải data.json về rồi upload vào repo — web cập nhật ngay.</p>
+    <div class="row2" style="margin-bottom:10px">
+      <button class="btn-sm btn-grn" data-action="adm-publish">${ic('check')}<span>XUẤT BẢN</span></button>
+      <button class="btn-sm" data-action="adm-save-draft">${ic('save')}<span>Lưu nháp</span></button>
+      <button class="btn-sm" data-action="adm-export-json">${ic('dl')}<span>Tải data.json</span></button>
+      <button class="btn-sm btn-pri" data-action="adm-gh-push">${ic('cloud')}<span>Đẩy lên GitHub</span></button>
+    </div>
+    <div id="pubMsg"></div>
+    <div class="f2" style="margin-top:10px">
+      ${f('GitHub repo (user/repo)', txt('_ghRepo', gh.repo, 'giomuadongbac09/giomuadongbac09.github.io'))}
+      ${f('Branch', txt('_ghBranch', gh.branch||'main', 'main'))}
+    </div>
+    ${f('Personal access token (quyền repo)', `<input type="password" data-bind="_ghToken" value="${esc(gh.token||'')}" placeholder="ghp_...">`, 'Chỉ lưu trong trình duyệt của bạn, không gửi đi đâu ngoài api.github.com')}
+    ${f('Đường dẫn file dữ liệu', txt('_ghPath', gh.path||'data.json', 'data.json'))}
+    <div class="row2"><button class="btn-sm" data-action="adm-gh-save">${ic('save')}<span>Lưu cấu hình GitHub</span></button>
+      <button class="btn-sm" data-action="adm-gh-test">${ic('refresh')}<span>Kiểm tra kết nối</span></button></div>
+    <div id="ghMsg" style="margin-top:8px"></div>
+  </div>
+
+  <div class="pcard">
+    <h3>${ic('save')}Sao lưu & khôi phục</h3>
+    <p class="desc">Xuất toàn bộ dữ liệu ra 1 file JSON để giữ lại, hoặc nạp lại khi cần.</p>
+    <div class="row2">
+      <button class="btn-sm" data-action="adm-backup">${ic('dl')}<span>Tải bản sao lưu</span></button>
+      <button class="btn-sm" data-action="adm-restore">${ic('up')}<span>Khôi phục từ file</span></button>
+      <button class="btn-sm btn-red" data-action="adm-reset">${ic('refresh')}<span>Về dữ liệu gốc</span></button>
+    </div>
+  </div>`;
+}
+
+/* ---------- games manager ---------- */
+function paneGames(){
+  const cat = SECTION;
+  const list = WORK.games.map((g,i)=>({g,i})).filter(x=>x.g.category===cat);
+  return `<div class="pcard">
+    <h3>${ic('game')}${esc(CATS[cat].name)} <span class="tag">${list.length} game</span></h3>
+    <p class="desc">Thêm / sửa / xoá game, đổi ảnh đại diện, file tải và ghi chú. Lưu xong bấm Xuất bản ở Tổng quan.</p>
+    <button class="btn-sm btn-grn" data-action="adm-add-game" data-cat="${cat}">${ic('plus')}<span>Thêm game</span></button>
+    <div style="margin-top:12px">
+      ${list.length?list.map(({g,i})=>gameItemHTML(g,i)).join(''):'<div class="empty">Chưa có game. Bấm Thêm game.</div>'}
+    </div>
+  </div>`;
+}
+
+function gameItemHTML(g,i){
+  const open = OPEN_GAME===g.id;
+  const th = thumbSrc(g.thumb);
+  return `<div class="aitem">
+    <div class="aitem-hd">
+      ${th?`<img src="${esc(th)}" alt="">`:`<div class="thumbsm" style="display:grid;place-items:center;color:#cbd5e1">${ic('img')}</div>`}
+      <div class="nm"><b>${esc(g.name)}</b><small>${esc([g.version,g.size,(g.dls||[]).length+' file', g.status==='off'?'Bảo trì':'Đang bật'].filter(Boolean).join(' · '))}</small></div>
+      <button class="btn-sm" data-action="adm-open-game" data-id="${esc(g.id)}">${open?'Đóng':'Sửa'}</button>
+      <button class="btn-sm btn-red" data-action="adm-del-game" data-id="${esc(g.id)}">${ic('trash')}</button>
+    </div>
+    ${open?`<div class="aitem-bd">
+      <div class="f2">
+        ${f('Tên game', txt(`games.${i}.name`, g.name))}
+        ${f('Mô tả ngắn', txt(`games.${i}.tagline`, g.tagline))}
+      </div>
+      <div class="f3">
+        ${f('Phiên bản', txt(`games.${i}.version`, g.version))}
+        ${f('Dung lượng', txt(`games.${i}.size`, g.size))}
+        ${f('Trạng thái', sel(`games.${i}.status`, g.status, [['on','Đang hoạt động'],['off','Bảo trì']]))}
+      </div>
+      <div class="f2">
+        ${imgField(`games.${i}.thumb`, g.thumb, 'Ảnh đại diện nhỏ (icon)', 240)}
+        ${imgField(`games.${i}.banner`, g.banner, 'Ảnh banner trang chi tiết', 1000)}
+      </div>
+      ${f('Link Get Key riêng của game (để trống = dùng theo danh mục)', txt(`games.${i}.getkeyUrl`, g.getkeyUrl, 'https://...'))}
+      ${f('Tag (cách nhau dấu phẩy)', txt(`games.${i}.tags`, (g.tags||[]).join(', ')))}
+      ${f('Lưu ý khi cài (mỗi dòng 1 ý)', `<textarea data-bind="games.${i}.notes" data-list="1" rows="4">${esc((g.notes||[]).join('\n'))}</textarea>`)}
+      <div class="f"><label>File tải</label>
+        ${(g.dls||[]).map((d,j)=>`<div class="list-flat" style="margin-bottom:7px">
+          <div class="it" style="flex-wrap:wrap">
+            <input type="text" data-bind="games.${i}.dls.${j}.label" value="${esc(d.label||'')}" placeholder="Tên file" style="flex:1;min-width:120px;border:1px solid var(--line);border-radius:8px;padding:7px 9px">
+            <button class="btn-sm btn-red" data-action="adm-del-dl" data-i="${i}" data-j="${j}">${ic('trash')}</button>
+          </div>
+          <div class="it" style="flex-wrap:wrap">
+            <input type="text" data-bind="games.${i}.dls.${j}.url" value="${esc(d.url||'')}" placeholder="https://mediafire.com/..." style="flex:1;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:7px 9px">
+            <button class="btn-sm btn-pri" data-action="adm-upload-apk" data-i="${i}" data-j="${j}">${ic('up')}<span>Upload APK</span></button>
+          </div>
+          <div class="it" style="flex-wrap:wrap">
+            <input type="text" data-bind="games.${i}.dls.${j}.version" value="${esc(d.version||'')}" placeholder="Version" style="width:90px;border:1px solid var(--line);border-radius:8px;padding:7px 9px">
+            <input type="text" data-bind="games.${i}.dls.${j}.size" value="${esc(d.size||'')}" placeholder="Size" style="width:90px;border:1px solid var(--line);border-radius:8px;padding:7px 9px">
+            <input type="text" data-bind="games.${i}.dls.${j}.note" value="${esc(d.note||'')}" placeholder="Ghi chú file" style="flex:1;min-width:100px;border:1px solid var(--line);border-radius:8px;padding:7px 9px">
+          </div>
+        </div>`).join('')}
+        <button class="btn-sm" data-action="adm-add-dl" data-i="${i}">${ic('plus')}<span>Thêm file tải</span></button>
+      </div>
+    </div>`:''}
+  </div>`;
+}
+
+/* ---------- files ---------- */
+function paneFiles(){
+  return `<div class="pcard">
+    <h3>${ic('dl')}Quản lý file tải</h3>
+    <p class="desc">Tất cả link tải trong hệ thống. Sửa trực tiếp rồi Xuất bản.</p>
+    ${WORK.games.map((g,i)=>`<div style="margin-bottom:14px">
+      <div style="font-weight:900;font-size:13px;margin-bottom:6px">${esc(g.name)} <span class="tag">${(g.dls||[]).length} file</span></div>
+      ${(g.dls||[]).map((d,j)=>`<div class="f2">
+        ${f(d.label||('File '+(j+1)), txt(`games.${i}.dls.${j}.url`, d.url))}
+        ${f('Nhãn hiển thị', txt(`games.${i}.dls.${j}.label`, d.label))}
+      </div>`).join('')}
+    </div>`).join('')}
+  </div>`;
+}
+
+/* ---------- keys ---------- */
+function paneKeys(){
+  const G = WORK.getkey.groups;
+  const grp = (k, title, desc) => {
+    const g = G[k];
+    return `<div class="pcard">
+      <h3>${ic('key')}${esc(title)} <span class="tag ${k==='shared'?'r':'b'}">${k==='shared'?'dùng chung':'key riêng'}</span></h3>
+      <p class="desc">${esc(desc)}</p>
+      ${f('Cách phát key', sel(`getkey.groups.${k}.mode`, g.mode, [['link','Chuyển sang trang Get Key bên ngoài'],['fixed','1 key cố định hiện ngay trên web'],['pool','Kho key: phát lần lượt từng key']]))}
+      ${f('Link trang Get Key (dùng khi chọn "link")', txt(`getkey.groups.${k}.link`, g.link, 'https://...'))}
+      ${g.mode==='fixed'?f('Key cố định', txt(`getkey.groups.${k}.fixed`, g.fixed, 'TPMT-XXXX-XXXX')):''}
+      ${g.mode==='pool'?`<div class="f"><label>Kho key (mỗi dòng 1 key)</label>
+        <textarea data-bind="getkey.groups.${k}.pool" data-list="1" rows="5">${esc((g.pool||[]).map(x=>x.k||x).join('\n'))}</textarea>
+        <div class="hint">Hệ thống phát lần lượt, hết thì báo vào Telegram.</div></div>`:''}
+      ${f('Ghi chú hiện dưới key', txt(`getkey.groups.${k}.note`, g.note))}
+    </div>`;
+  };
+  return `<div class="pcard">
+      <h3>${ic('cog')}Quy tắc chung</h3>
+      <p class="desc">PUBG và Liên Quân dùng key riêng. Mục "Game khác" dùng chung 1 key cho tất cả game.</p>
+      ${f('Thời gian chờ giữa 2 lần lấy key (giờ, 0 = không chờ)', num('getkey.cooldownH', WORK.getkey.cooldownH))}
+      ${chk('telegram.gateEnabled', WORK.telegram.gateEnabled, 'Bắt buộc tham gia Telegram trước khi nhận key')}
+      ${f('Link Telegram', txt('telegram.url', WORK.telegram.url))}
+    </div>
+    ${grp('pubg','Key PUBG','Key chỉ dùng cho game trong mục PUBG ANDROID.')}
+    ${grp('lienquan','Key Liên Quân','Key chỉ dùng cho game trong mục LIÊN QUÂN ANDROID.')}
+    ${grp('shared','Key dùng chung — Game khác','Get 1 lần dùng cho TẤT CẢ game trong mục "Các game khác".')}`;
+}
+
+/* ---------- notes ---------- */
+function paneNotes(){
+  return `<div class="pcard">
+      <h3>${ic('note')}Thông báo chung (khối đỏ)</h3>
+      <p class="desc">Hiện ở đầu mục "Game khác" và trong trang chi tiết game.</p>
+      ${chk('notice.enabled', WORK.notice.enabled, 'Bật khối thông báo')}
+      ${f('Tiêu đề', txt('notice.title', WORK.notice.title))}
+      ${f('Nội dung (mỗi dòng 1 ý)', `<textarea data-bind="notice.lines" data-list="1" rows="4">${esc((WORK.notice.lines||[]).join('\n'))}</textarea>`)}
+    </div>
+    <div class="pcard">
+      <h3>${ic('note')}Lưu ý từng game</h3>
+      <p class="desc">Hiện trong trang chi tiết của từng game.</p>
+      ${WORK.games.map((g,i)=>f(g.name, `<textarea data-bind="games.${i}.notes" data-list="1" rows="3">${esc((g.notes||[]).join('\n'))}</textarea>`)).join('')}
+    </div>`;
+}
+
+/* ---------- brand ---------- */
+function paneBrand(){
+  return `<div class="pcard">
+      <h3>${ic('img')}Hình ảnh & thương hiệu</h3>
+      <p class="desc">Logo, tên thương hiệu, màu nút và nội dung đầu trang.</p>
+      ${imgField('brand.logo', WORK.brand.logo, 'Logo (vuông)', 160)}
+      <div class="f2">
+        ${f('Tên thương hiệu', txt('brand.name', WORK.brand.name, 'TPMT'))}
+        ${f('Dòng mô tả nhỏ', txt('brand.tagline', WORK.brand.tagline))}
+      </div>
+      <div class="f2">
+        ${f('Tiêu đề lớn trang chủ', txt('brand.heroTitle', WORK.brand.heroTitle))}
+        ${f('Mô tả ngắn trang chủ', txt('brand.heroText', WORK.brand.heroText))}
+      </div>
+      ${f('Giới thiệu', `<textarea data-bind="brand.intro" rows="3">${esc(WORK.brand.intro||'')}</textarea>`)}
+      <div class="f2">
+        ${f('Màu nút Tải game', `<input type="color" data-bind="brand.dlColor" value="${esc(WORK.brand.dlColor||'#16a34a')}" style="height:42px;padding:4px">`)}
+        ${f('Màu nút Get Key', `<input type="color" data-bind="brand.keyColor" value="${esc(WORK.brand.keyColor||'#e11d2e')}" style="height:42px;padding:4px">`)}
+      </div>
+      ${f('Chân trang', `<textarea data-bind="brand.footer" rows="2">${esc(WORK.brand.footer||'')}</textarea>`)}
+      ${f('Copyright', txt('site.copyright', WORK.site.copyright))}
+    </div>`;
+}
+
+/* ---------- telegram ---------- */
+function paneTelegram(){
+  const t = WORK.telegram;
+  return `<div class="pcard">
+      <h3>${ic('tg')}Cài đặt Telegram</h3>
+      <p class="desc">Link nhóm và cửa sổ yêu cầu tham gia trước khi lấy key / nhận acc.</p>
+      ${f('Link nhóm Telegram', txt('telegram.url', t.url, 'https://t.me/...'))}
+      ${f('Tên hiển thị trên nút', txt('telegram.label', t.label))}
+      ${chk('telegram.gateEnabled', t.gateEnabled, 'Bật cửa sổ yêu cầu tham gia Telegram')}
+      ${f('Tiêu đề cửa sổ', txt('telegram.gateTitle', t.gateTitle))}
+      ${f('Nội dung', `<textarea data-bind="telegram.gateBody" rows="3">${esc(t.gateBody||'')}</textarea>`)}
+      ${f('Chữ trên nút xác nhận', txt('telegram.gateButton', t.gateButton))}
+      ${f('Câu báo khi chưa tick', txt('telegram.gateFail', t.gateFail))}
+    </div>`;
+}
+
+/* ---------- site settings ---------- */
+function paneSite(){
+  const l = WORK.labels;
+  return `<div class="pcard">
+      <h3>${ic('cog')}Cài đặt website</h3>
+      <p class="desc">Bật/tắt thành phần trên web chính và đổi các nhãn chữ.</p>
+      ${chk('site.searchEnabled', WORK.site.searchEnabled, 'Hiện ô tìm kiếm trong danh mục')}
+      ${chk('site.showHero', WORK.site.showHero, 'Hiện khối giới thiệu đầu trang chủ')}
+      ${chk('site.showAccButton', WORK.site.showAccButton, 'Hiện khối Nhận Acc trên trang chủ')}
+      <div class="f2">
+        ${f('Nhãn "cập nhật"', txt('labels.updated', l.updated))}
+        ${f('Nhãn trạng thái hoạt động', txt('labels.statusOn', l.statusOn))}
+      </div>
+      <div class="f2">
+        ${f('Nhãn trạng thái bảo trì', txt('labels.statusOff', l.statusOff))}
+        ${f('Nhãn tiêu đề trạng thái', txt('labels.status', l.status))}
+      </div>
+    </div>`;
+}
+
+/* ---------- acc ---------- */
+function paneAcc(){
+  const a = WORK.acc;
+  return `<div class="pcard">
+      <h3>${ic('users')}Trang nhận Acc Liên Quân</h3>
+      <p class="desc">Chọn đưa khách sang trang nhận acc bên ngoài, hoặc quản lý danh sách acc ngay tại đây.</p>
+      ${f('Cách nhận acc', sel('acc.mode', a.mode, [['link','Chuyển sang link nhận acc bên ngoài'],['list','Hiện danh sách acc có sẵn trên web']]))}
+      ${f('Tiêu đề', txt('acc.title', a.title))}
+      ${f('Phụ đề', txt('acc.subtitle', a.subtitle))}
+      ${f('Nội dung', `<textarea data-bind="acc.body" rows="3">${esc(a.body||'')}</textarea>`)}
+      ${f('Chữ trên nút', txt('acc.buttonLabel', a.buttonLabel))}
+      ${f('Link nhận acc (khi chọn "link")', txt('acc.link', a.link, 'https://tpmt2026x.web.zaka.live/'))}
+      ${imgField('acc.image', a.image, 'Ảnh trang nhận acc', 1000)}
+      ${f('Lưu ý cho người nhận (mỗi dòng 1 ý)', `<textarea data-bind="acc.notes" data-list="1" rows="3">${esc((a.notes||[]).join('\n'))}</textarea>`)}
+    </div>
+    <div class="pcard">
+      <h3>${ic('users')}Danh sách acc <span class="tag">${(a.accounts||[]).length}</span></h3>
+      <p class="desc">Khách phải tham gia Telegram mới xem được mật khẩu.</p>
+      <button class="btn-sm btn-grn" data-action="adm-add-acc">${ic('plus')}<span>Thêm acc</span></button>
+      <div style="margin-top:10px">
+        ${(a.accounts||[]).map((x,i)=>`<div class="aitem">
+          <div class="f3">
+            ${f('Tài khoản', txt(`acc.accounts.${i}.user`, x.user))}
+            ${f('Mật khẩu', txt(`acc.accounts.${i}.pass`, x.pass))}
+            ${f('Trạng thái', sel(`acc.accounts.${i}.status`, x.status, [['new','Còn'],['used','Đã lấy']]))}
+          </div>
+          <div class="row2">${f('Ghi chú', txt(`acc.accounts.${i}.note`, x.note))}
+            <button class="btn-sm btn-red" data-action="adm-del-acc" data-i="${i}" style="align-self:flex-end;margin-bottom:11px">${ic('trash')}</button></div>
+        </div>`).join('') || '<div class="empty">Chưa có acc nào.</div>'}
+      </div>
+    </div>`;
+}
+
+/* ---------- binding ---------- */
+function adminBind(el){
+  const path = el.dataset.bind;
+  if(!path) return;
+  let v;
+  if(el.type==='checkbox') v = el.checked;
+  else if(el.type==='number') v = Number(el.value||0);
+  else v = el.value;
+  if(el.dataset.list==='1') v = String(v).split('\n').map(s=>s.trim()).filter(Boolean);
+  if(path.startsWith('_gh')) return;
+  if(path==='games.tags') v = String(v).split(',').map(s=>s.trim()).filter(Boolean);
+  if(/\.tags$/.test(path)) v = String(v).split(',').map(s=>s.trim()).filter(Boolean);
+  setPath(WORK, path, v);
+  saveJSON(LS_DRAFT, WORK);
+}
+
+/* ---------- image picker ---------- */
+function pickImage(path, maxPx){
+  const inp = document.createElement('input');
+  inp.type='file'; inp.accept='image/*';
+  inp.onchange = ()=>{
+    const file = inp.files && inp.files[0]; if(!file) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const scale = Math.min(1, (maxPx||320)/Math.max(img.width,img.height));
+        const w = Math.max(1,Math.round(img.width*scale)), h = Math.max(1,Math.round(img.height*scale));
+        const cv = document.createElement('canvas'); cv.width=w; cv.height=h;
+        const ctx = cv.getContext('2d'); ctx.drawImage(img,0,0,w,h);
+        const out = cv.toDataURL('image/jpeg', 0.82);
+        setPath(WORK, path, out); saveJSON(LS_DRAFT, WORK); renderAdmin(); toast('Đã thêm ảnh');
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+/* ---------- download / github ---------- */
+function b64uni(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin);
+}
+function downloadFile(name, content, type){
+  const blob = new Blob([content], {type: type||'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+async function ghPush(data){
+  const cfg = loadJSON(LS_GH, {});
+  if(!cfg.token || !cfg.repo) throw new Error('Chưa lưu repo và token GitHub.');
+  const path = cfg.path || 'data.json', branch = cfg.branch || 'main';
+  const url = `https://api.github.com/repos/${cfg.repo}/contents/${encodeURIComponent(path)}`;
+  const H = { Authorization:'token '+cfg.token, Accept:'application/vnd.github+json' };
+  let sha = null;
+  const g = await fetch(url+'?ref='+branch, {headers:H});
+  if(g.ok){ const j = await g.json(); sha = j.sha; }
+  const body = { message:'TPMT cap nhat noi dung '+new Date().toISOString(), content: b64uni(JSON.stringify(data,null,1)), branch };
+  if(sha) body.sha = sha;
+  const put = await fetch(url, {method:'PUT', headers:{...H,'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if(!put.ok){ const t = await put.text(); throw new Error('GitHub '+put.status+': '+t.slice(0,140)); }
+  return true;
+}
+
+async function ghUploadFile(file, pathInRepo){
+  const cfg = loadJSON(LS_GH, {});
+  if(!cfg.token || !cfg.repo) throw new Error('Cần lưu repo + token GitHub trước (ở Tổng quan).');
+  const branch = cfg.branch || 'main';
+  const b64 = await new Promise((res,rej)=>{ const rd=new FileReader(); rd.onload=()=>res(String(rd.result).split(',')[1]||''); rd.onerror=rej; rd.readAsDataURL(file); });
+  if(!b64) throw new Error('Không đọc được file.');
+  const url = `https://api.github.com/repos/${cfg.repo}/contents/${pathInRepo}`;
+  const H = { Authorization:'token '+cfg.token, Accept:'application/vnd.github+json' };
+  let sha=null;
+  const g = await fetch(url+'?ref='+branch, {headers:H});
+  if(g.ok){ const j = await g.json(); sha=j.sha; }
+  const body = { message:'TPMT upload '+pathInRepo, content:b64, branch };
+  if(sha) body.sha = sha;
+  const put = await fetch(url, {method:'PUT', headers:{...H,'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if(!put.ok){ const t=await put.text(); throw new Error('GitHub '+put.status+': '+t.slice(0,140)); }
+  return `https://raw.githubusercontent.com/${cfg.repo}/${branch}/${pathInRepo}`;
+}
+function pickApk(i,j){
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='.apk,.apks,.zip,.xapk';
+  inp.onchange = async ()=>{
+    const f = inp.files && inp.files[0]; if(!f) return;
+    if(f.size > 25*1024*1024){ return toast('File > 25MB — dùng link Mediafire/Drive thay thế'); }
+    toast('Đang upload '+f.name+' ...');
+    const safe = f.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    try{
+      const url = await ghUploadFile(f, 'files/'+safe);
+      WORK.games[i].dls[j].url = url;
+      if(!WORK.games[i].dls[j].size) WORK.games[i].dls[j].size = (f.size/1048576).toFixed(1)+' MB';
+      saveJSON(LS_DRAFT, WORK); renderAdmin(); toast('Upload xong, nhớ bấm Xuất bản');
+    }catch(err){ toast(err.message||'Upload lỗi'); }
+  };
+  inp.click();
+}
+
+function publish(){
+  DATA = clone(WORK);
+  saveJSON(LS_PUB, DATA); saveJSON(LS_PUB+'_at', Date.now()); saveJSON(LS_DRAFT, WORK);
+  renderAdmin();
+  const box = $('#pubMsg');
+  const gh = loadJSON(LS_GH, {});
+  if(gh.token && gh.repo){
+    if(box) box.innerHTML = `<div class="alert info">Đang đẩy lên GitHub...</div>`;
+    ghPush(DATA).then(()=>{
+      saveJSON(LS_PUB+'_at', Date.now());
+      if(box) box.innerHTML = `<div class="alert ok">Đã xuất bản và đẩy lên GitHub. Web công khai cập nhật sau ~1 phút.</div>`;
+      toast('Đã xuất bản lên GitHub');
+    }).catch(err=>{
+      if(box) box.innerHTML = `<div class="alert err">Xuất bản trên máy OK, nhưng đẩy GitHub lỗi: ${esc(err.message)}<br>Dùng nút "Tải data.json" rồi upload vào repo.</div>`;
+    });
+  } else {
+    if(box) box.innerHTML = `<div class="alert warn">Đã xuất bản trên trình duyệt này. Để mọi người thấy: bấm <b>Tải data.json</b> rồi upload file đó vào repo (cùng chỗ index.html), hoặc nối GitHub trong khung phía trên.</div>`;
+  }
+  toast('Đã xuất bản');
+}
+
+/* ---------- admin actions ---------- */
+function adminAction(a, el){
+  switch(a){
+    case 'adm-login': return doLogin();
+    case 'adm-logout': localStorage.removeItem(LS_AUTH); IS_ADMIN=false; renderAdmin(); return;
+    case 'adm-sec': SECTION = el.dataset.sec; OPEN_GAME=null; renderAdmin(); return;
+    case 'adm-save-draft': saveJSON(LS_DRAFT, WORK); toast('Đã lưu nháp'); renderAdmin(); return;
+    case 'adm-publish': return publish();
+    case 'adm-export-json': downloadFile('data.json', JSON.stringify(WORK,null,1)); return toast('Đã tải data.json');
+    case 'adm-backup': downloadFile('tpmt-backup-'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify(WORK,null,1)); return toast('Đã tải bản sao lưu');
+    case 'adm-restore': {
+      const inp = document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
+      inp.onchange = ()=>{ const f=inp.files[0]; if(!f) return; const rd=new FileReader();
+        rd.onload=()=>{ try{ const j=JSON.parse(rd.result); if(!j.games) throw 0; WORK=j; saveJSON(LS_DRAFT,WORK); renderAdmin(); toast('Đã khôi phục dữ liệu'); }catch(e){ toast('File không hợp lệ'); } };
+        rd.readAsText(f); };
+      return inp.click();
+    }
+    case 'adm-reset': if(confirm('Xoá toàn bộ chỉnh sửa và về dữ liệu gốc?')){ WORK = clone(DEFAULT_DATA); saveJSON(LS_DRAFT,WORK); renderAdmin(); toast('Đã về dữ liệu gốc'); } return;
+    case 'adm-add-game': {
+      const g = { id:uid('g'), name:'GAME MỚI', tagline:'', category:el.dataset.cat, thumb:'', banner:'', version:'1.0', size:'', status:'on', getkeyUrl:'', tags:[], notes:[], dls:[] };
+      WORK.games.push(g); OPEN_GAME=g.id; saveJSON(LS_DRAFT,WORK); renderAdmin(); toast('Đã thêm game'); return;
+    }
+    case 'adm-open-game': OPEN_GAME = OPEN_GAME===el.dataset.id?null:el.dataset.id; renderAdmin(); return;
+    case 'adm-del-game': {
+      if(!confirm('Xoá game này?')) return;
+      WORK.games = WORK.games.filter(g=>g.id!==el.dataset.id); saveJSON(LS_DRAFT,WORK); renderAdmin(); toast('Đã xoá'); return;
+    }
+    case 'adm-add-dl': {
+      const i = Number(el.dataset.i);
+      WORK.games[i].dls = WORK.games[i].dls || [];
+      WORK.games[i].dls.push({id:uid('dl'),label:'File mới',url:'',version:'',size:'',note:''});
+      saveJSON(LS_DRAFT,WORK); renderAdmin(); return;
+    }
+    case 'adm-del-dl': {
+      const i=Number(el.dataset.i), j=Number(el.dataset.j);
+      WORK.games[i].dls.splice(j,1); saveJSON(LS_DRAFT,WORK); renderAdmin(); return;
+    }
+    case 'adm-add-acc': {
+      WORK.acc.accounts = WORK.acc.accounts || [];
+      WORK.acc.accounts.push({id:uid('acc'),user:'',pass:'',status:'new',note:''});
+      saveJSON(LS_DRAFT,WORK); renderAdmin(); return;
+    }
+    case 'adm-del-acc': {
+      WORK.acc.accounts.splice(Number(el.dataset.i),1); saveJSON(LS_DRAFT,WORK); renderAdmin(); return;
+    }
+    case 'adm-upload-apk': return pickApk(Number(el.dataset.i), Number(el.dataset.j));
+    case 'adm-pick': return pickImage(el.dataset.path, Number(el.dataset.max||320));
+    case 'adm-clear-img': setPath(WORK, el.dataset.path, ''); saveJSON(LS_DRAFT,WORK); renderAdmin(); return;
+    case 'adm-gh-save': {
+      const cfg = loadJSON(LS_GH, {}) || {};
+      const repo = getPath(WORK,'_ghRepo') || (document.querySelector('[data-bind="_ghRepo"]')?.value||'');
+      const branch = document.querySelector('[data-bind="_ghBranch"]')?.value||'main';
+      const token = document.querySelector('[data-bind="_ghToken"]')?.value||'';
+      const path = document.querySelector('[data-bind="_ghPath"]')?.value||'data.json';
+      saveJSON(LS_GH, {repo:repo.trim(), branch:branch.trim(), token:token.trim(), path:path.trim()});
+      toast('Đã lưu cấu hình GitHub'); return;
+    }
+    case 'adm-gh-test': {
+      const cfg = loadJSON(LS_GH, {});
+      const box = $('#ghMsg');
+      if(!cfg.token||!cfg.repo){ if(box) box.innerHTML = `<div class="alert err">Chưa có repo hoặc token.</div>`; return; }
+      fetch(`https://api.github.com/repos/${cfg.repo}`, {headers:{Authorization:'token '+cfg.token, Accept:'application/vnd.github+json'}})
+        .then(r=>{ if(box) box.innerHTML = r.ok?`<div class="alert ok">Kết nối OK — repo tồn tại và token hợp lệ.</div>`:`<div class="alert err">Lỗi ${r.status}: kiểm tra repo / quyền token.</div>`; })
+        .catch(()=>{ if(box) box.innerHTML = `<div class="alert err">Không gọi được GitHub.</div>`; });
+      return;
+    }
+    case 'adm-gh-push': {
+      const box = $('#pubMsg');
+      if(box) box.innerHTML = `<div class="alert info">Đang đẩy data.json lên GitHub...</div>`;
+      ghPush(WORK).then(()=>{ if(box) box.innerHTML = `<div class="alert ok">Đã đẩy lên GitHub. Web công khai cập nhật sau ~1 phút.</div>`; toast('Đã đẩy lên GitHub'); saveJSON(LS_PUB+'_at',Date.now()); })
+        .catch(err=>{ if(box) box.innerHTML = `<div class="alert err">Lỗi: ${esc(err.message)}</div>`; });
+      return;
+    }
+  }
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && ($('#lgEmail')||$('#lgPass'))) doLogin();
+});
+
+/* ---------- go ---------- */
+let __booted=false;
+function startOnce(){ if(__booted) return; __booted=true; try{ boot(); }catch(e){ console.error(e); } }
+document.addEventListener('DOMContentLoaded', startOnce);
+if(document.readyState!=='loading') startOnce();
+</script></body></html>
